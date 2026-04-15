@@ -1,0 +1,59 @@
+##############################
+# OS / editor
+##############################
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+.vscode/
+.idea/
+.fleet/
+.vs/
+
+##############################
+# Logs
+##############################
+*.log
+logs/
+**/logs/
+
+##############################
+# Secrets / local env
+##############################
+.env
+.env.*
+**/.env
+**/.env.*
+secrets.json
+**/secrets.json
+
+# Keep templates/examples trackable
+!.env.example
+!.env.template
+
+##############################
+# .NET build artifacts
+##############################
+**/bin/
+**/obj/
+**/out/
+**/publish/
+artifacts/
+
+##############################
+# appsettings overrides (keep base appsettings.json)
+##############################
+**/appsettings.*.json
+!**/appsettings.json
+
+##############################
+# JS / Next / misc (in case repo grows)
+##############################
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+dist/
+**/dist/
+coverage/
+**/coverage/

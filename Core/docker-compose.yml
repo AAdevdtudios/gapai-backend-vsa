@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: gap_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gapuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gappassword}
+      POSTGRES_DB: ${POSTGRES_DB:-gapdb}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gapuser} -d ${POSTGRES_DB:-gapdb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: gap_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - redisdata:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gap_api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      POSTGRES_HOST: postgres
+      REDIS_CONNECTION_STRING: redis:6379
+      AI_OLLAMA_BASE_URL: http://host.docker.internal:11434
+      CONNECTION_STRING: Host=postgres;Port=5432;Database=${POSTGRES_DB:-gapdb};Username=${POSTGRES_USER:-gapuser};Password=${POSTGRES_PASSWORD:-gappassword}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "5296:8080"
+    volumes:
+      - ./wwwroot/uploads:/app/wwwroot/uploads
+
+volumes:
+  pgdata:
+  redisdata:

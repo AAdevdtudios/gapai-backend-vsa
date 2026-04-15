@@ -1,0 +1,81 @@
+# =========================
+# .NET / C# build artifacts
+# =========================
+**/bin/
+**/obj/
+**/out/
+**/publish/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# =========================
+# IDE / editor
+# =========================
+.vs/
+.idea/
+.fleet/
+.vscode/
+
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# =========================
+# OS junk
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =========================
+# Local environment / secrets
+# =========================
+.env.*
+**/.env
+**/.env.*
+Core/.env
+# Keep example files trackable if you add them later.
+!.env.example
+!.env.template
+
+# appsettings: allow base appsettings.json, ignore environment/local overrides
+**/appsettings.*.json
+!**/appsettings.json
+
+# =========================
+# Test output / coverage
+# =========================
+TestResults/
+**/TestResults/
+coverage/
+**/coverage/
+*.coverage
+*.coveragexml
+*.trx
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+**/logs/
+
+# =========================
+# Runtime generated files
+# =========================
+# Generated uploads (local storage)
+wwwroot/uploads/**
+!wwwroot/uploads/.gitkeep
+
+# NOTE: Do NOT ignore EF migrations. They must be committed.
+
+# =========================
+# Docs (keep README)
+# =========================
+Docs/**
+!Docs/README.md
